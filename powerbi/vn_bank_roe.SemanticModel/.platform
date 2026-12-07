@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "vn_bank_roe"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "28f496d3-72dc-4f25-8602-22259f48777b"
+  }
+}

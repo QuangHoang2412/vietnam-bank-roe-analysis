@@ -1,0 +1,385 @@
+table bank_kpi
+	lineageTag: 9a1a6179-4bd5-4983-aba1-a78376de1fdc
+
+	measure 'Median ROE' = MEDIAN ( bank_kpi[roe_pct] )
+		formatString: 0.0\%
+		lineageTag: e3d4d481-ba03-4c19-91c3-bb35798637b1
+
+	measure 'Median NIM' = MEDIAN ( bank_kpi[nim_pct] )
+		formatString: 0.00\%
+		lineageTag: 9aaf0aad-2f29-4725-a3c9-1e6a76997663
+
+	measure 'Banks with lower NIM' =
+			
+			VAR y = MAX ( bank_kpi[year] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( bank_kpi[symbol] ),
+			            CALCULATE ( MAX ( bank_kpi[nim_pct] ), bank_kpi[year] = y )
+			                < CALCULATE ( MAX ( bank_kpi[nim_pct] ), bank_kpi[year] = y - 1 )
+			        )
+			    )
+		formatString: 0
+		lineageTag: de20abcf-119b-41c6-9736-4db97cb578ab
+
+	measure 'Banks analysed' = DISTINCTCOUNT ( bank_kpi[symbol] )
+		formatString: 0
+		lineageTag: 06b8bcb9-6526-4c5f-9f9c-49a29b1c1b87
+
+	measure 'Takeaway ratios' = VAR nim = CALCULATE ( MAX ( bank_kpi[nim_pct] ), bank_kpi[year] = 2025 ) VAR cc = CALCULATE ( MAX ( bank_kpi[credit_cost_pct] ), bank_kpi[year] = 2025 ) VAR mnim = CALCULATE ( MEDIAN ( bank_kpi[nim_pct] ), bank_kpi[year] = 2025, REMOVEFILTERS ( dim_bank[bank_name] ), REMOVEFILTERS ( dim_bank[symbol] ) ) VAR mcc = CALCULATE ( MEDIAN ( bank_kpi[credit_cost_pct] ), bank_kpi[year] = 2025, REMOVEFILTERS ( dim_bank[bank_name] ), REMOVEFILTERS ( dim_bank[symbol] ) ) RETURN IF ( ISBLANK ( nim ), "Select one bank", "NIM " & FORMAT ( nim, "0.00" ) & "% (sector median " & FORMAT ( mnim, "0.00" ) & "%) · Credit cost " & FORMAT ( cc, "0.00" ) & "% (median " & FORMAT ( mcc, "0.00" ) & "%)" )
+		lineageTag: 5885fe16-3ec9-4d0b-8934-929a276fb996
+
+	column symbol
+		dataType: string
+		lineageTag: 67ffcfc7-6db9-4dea-ad10-ce221f11454b
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name
+		dataType: string
+		lineageTag: 3631da4b-03ff-44da-968b-4e6ef8ba70d1
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership
+		dataType: string
+		lineageTag: 4d9ad664-18de-4e8f-9f85-9a456f3ce527
+		summarizeBy: none
+		sourceColumn: ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column include_in_peer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0f6d1952-6c49-4954-a942-2b2e2959abcd
+		summarizeBy: none
+		sourceColumn: include_in_peer
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 297b508c-1af1-4510-be88-34dd467cc721
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column total_assets
+		dataType: double
+		lineageTag: cc012c17-364b-4a63-82e2-e17eafc1db4f
+		summarizeBy: sum
+		sourceColumn: total_assets
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column equity
+		dataType: double
+		lineageTag: 7d2ac68a-2ef6-4e52-9c4c-f6bac0d78dab
+		summarizeBy: sum
+		sourceColumn: equity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_loans
+		dataType: double
+		lineageTag: 4876e728-0065-42b0-ad19-690de78390e0
+		summarizeBy: sum
+		sourceColumn: customer_loans
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column customer_deposits
+		dataType: double
+		lineageTag: 7c714a73-9df9-4021-98de-f1367e4ea905
+		summarizeBy: sum
+		sourceColumn: customer_deposits
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column toi
+		dataType: double
+		lineageTag: 306b8300-8290-49a1-a7cb-a8520e995cd9
+		summarizeBy: sum
+		sourceColumn: toi
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nii
+		dataType: double
+		lineageTag: b2120363-3765-407d-a109-7789c23b0785
+		summarizeBy: sum
+		sourceColumn: nii
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column net_fee
+		dataType: double
+		lineageTag: e3cc48fa-8937-4196-b87c-75bd5442f9be
+		summarizeBy: sum
+		sourceColumn: net_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column other_non_ii
+		dataType: double
+		lineageTag: 4ecddea4-ec5f-4320-934f-b578941d3321
+		summarizeBy: sum
+		sourceColumn: other_non_ii
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column opex
+		dataType: double
+		lineageTag: 5211484a-ff6e-4275-a956-9bb5c001866c
+		summarizeBy: sum
+		sourceColumn: opex
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column provision
+		dataType: double
+		lineageTag: 30d65284-ebe8-4f54-85a4-1871ba18bd37
+		summarizeBy: sum
+		sourceColumn: provision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pbt
+		dataType: double
+		lineageTag: fe225219-6120-48b3-8b4f-649bd2d38986
+		summarizeBy: sum
+		sourceColumn: pbt
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column npat
+		dataType: double
+		lineageTag: af9da249-07de-434f-bfa6-5a8f11d97723
+		summarizeBy: sum
+		sourceColumn: npat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roe_pct
+		dataType: double
+		lineageTag: 1228f7a5-942b-41ab-ac4c-381faf95847f
+		summarizeBy: sum
+		sourceColumn: roe_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roa_pct
+		dataType: double
+		lineageTag: 79b47fcd-0d89-4fc9-abb6-269bce2d26e6
+		summarizeBy: sum
+		sourceColumn: roa_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nim_pct
+		dataType: double
+		lineageTag: 5c5d48c6-942d-42fe-ac67-291d7ad71687
+		summarizeBy: sum
+		sourceColumn: nim_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fee_share_pct
+		dataType: double
+		lineageTag: e0d78c56-6523-4f8b-97c6-cef5e9f90ec1
+		summarizeBy: sum
+		sourceColumn: fee_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column non_ii_share_pct
+		dataType: double
+		lineageTag: 87d22386-ab69-4593-b6f4-3dee94a252d2
+		summarizeBy: sum
+		sourceColumn: non_ii_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cir_pct
+		dataType: double
+		lineageTag: bde708f6-3f90-4ac0-9ff0-12f9fe9b0a5d
+		summarizeBy: sum
+		sourceColumn: cir_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_cost_pct
+		dataType: double
+		lineageTag: d2dfefd5-9f20-4581-82ea-c4683bbe0a2f
+		summarizeBy: sum
+		sourceColumn: credit_cost_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column reserve_to_loans_pct
+		dataType: double
+		lineageTag: 347e3aab-c102-499a-a0da-bb7aaf8eebfd
+		summarizeBy: sum
+		sourceColumn: reserve_to_loans_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column loan_growth_pct
+		dataType: double
+		lineageTag: 832bf0fc-3f4d-430f-9619-d1c4ce9745c0
+		summarizeBy: sum
+		sourceColumn: loan_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column deposit_growth_pct
+		dataType: double
+		lineageTag: 92df14b4-05a2-4b82-be2b-bd9b28b2df14
+		summarizeBy: sum
+		sourceColumn: deposit_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column loan_to_deposit_pct
+		dataType: double
+		lineageTag: 76b148d6-e160-4bc0-bea6-7ea6f8470ba3
+		summarizeBy: sum
+		sourceColumn: loan_to_deposit_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column c_nii
+		dataType: double
+		lineageTag: babf9401-9c02-43f2-a88d-16e8268c905c
+		summarizeBy: sum
+		sourceColumn: c_nii
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column c_fee
+		dataType: double
+		lineageTag: 8c630d06-4919-4642-8d7e-ceb0ebaffc2e
+		summarizeBy: sum
+		sourceColumn: c_fee
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column c_other
+		dataType: double
+		lineageTag: d0301ba9-f09a-49a2-9999-ba764e56bb2a
+		summarizeBy: sum
+		sourceColumn: c_other
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column c_opex
+		dataType: double
+		lineageTag: e0d1da4e-8859-4f83-967e-898958c5b031
+		summarizeBy: sum
+		sourceColumn: c_opex
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column c_provision
+		dataType: double
+		lineageTag: 9b87629a-f346-4e4e-9f24-44f0c0c90352
+		summarizeBy: sum
+		sourceColumn: c_provision
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column tax_retention
+		dataType: double
+		lineageTag: 299e785d-6c2f-439f-946d-0c28e2dd8c35
+		summarizeBy: sum
+		sourceColumn: tax_retention
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column leverage
+		dataType: double
+		lineageTag: 1f4a4530-ad37-4bfc-a06f-75af2dd0ce7d
+		summarizeBy: sum
+		sourceColumn: leverage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition bank_kpi = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "vn_bank"),
+				    clean_bank_kpi = Source{[Schema="clean",Item="bank_kpi"]}[Data]
+				in
+				    clean_bank_kpi
+
+	annotation PBI_ResultType = Table
+

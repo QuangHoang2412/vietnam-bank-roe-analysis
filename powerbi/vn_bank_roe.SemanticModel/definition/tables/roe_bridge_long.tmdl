@@ -1,0 +1,86 @@
+table roe_bridge_long
+	lineageTag: 95048289-235e-4db9-af86-84c4d28a099a
+
+	measure 'Contribution (pp)' = SUM ( roe_bridge_long[contribution_pp] )
+		formatString: 0.0
+		lineageTag: 51bbd879-30bf-470d-9237-787ed4ea52af
+
+	measure 'Takeaway drag' = VAR t = FILTER ( ADDCOLUMNS ( VALUES ( roe_bridge_long[driver] ), "c", CALCULATE ( SUM ( roe_bridge_long[contribution_pp] ) ), "o", CALCULATE ( MAX ( roe_bridge_long[sort_order] ) ) ), [o] > 0 ) VAR w = TOPN ( 1, t, [c], ASC ) VAR d = MAXX ( w, roe_bridge_long[driver] ) VAR v = MAXX ( w, [c] ) RETURN IF ( ISBLANK ( v ), "Select one bank", IF ( v < 0, "Biggest drag: " & LOWER ( d ) & " (" & FORMAT ( v, "0.0" ) & " pp)", "No driver reduced ROE" ) )
+		lineageTag: 90fd6485-626c-428d-a012-603aa49fe091
+
+	measure 'Takeaway support' = VAR t = FILTER ( ADDCOLUMNS ( VALUES ( roe_bridge_long[driver] ), "c", CALCULATE ( SUM ( roe_bridge_long[contribution_pp] ) ), "o", CALCULATE ( MAX ( roe_bridge_long[sort_order] ) ) ), [o] > 0 ) VAR w = TOPN ( 1, t, [c], DESC ) VAR d = MAXX ( w, roe_bridge_long[driver] ) VAR v = MAXX ( w, [c] ) RETURN IF ( ISBLANK ( v ), "Select one bank", IF ( v > 0, "Biggest support: " & LOWER ( d ) & " (+" & FORMAT ( v, "0.0" ) & " pp)", "No driver lifted ROE" ) )
+		lineageTag: 53438147-7b91-4701-92c8-952e3ceac357
+
+	column symbol
+		dataType: string
+		lineageTag: f5f11573-4935-4b27-a1ef-a826a35ffd41
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name
+		dataType: string
+		lineageTag: 9c09193f-f1af-4dfc-ba94-a288f5128a06
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_from
+		dataType: int64
+		formatString: 0
+		lineageTag: d722e785-9f1e-424a-8534-529b14eb8777
+		summarizeBy: none
+		sourceColumn: year_from
+
+		annotation SummarizationSetBy = User
+
+	column year_to
+		dataType: int64
+		formatString: 0
+		lineageTag: a70bf02e-c7ce-42ce-8930-6d01d9c855de
+		summarizeBy: none
+		sourceColumn: year_to
+
+		annotation SummarizationSetBy = User
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		lineageTag: f9280cc7-a720-4c83-aeca-8f84e5cb4268
+		summarizeBy: none
+		sourceColumn: sort_order
+
+		annotation SummarizationSetBy = User
+
+	column driver
+		dataType: string
+		lineageTag: d7a52108-a2f8-42a7-92d2-f874621b77c1
+		summarizeBy: none
+		sourceColumn: driver
+		sortByColumn: sort_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column contribution_pp
+		dataType: double
+		lineageTag: 7f0ef21a-b8bc-411e-9864-4747baf7adf5
+		summarizeBy: sum
+		sourceColumn: contribution_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition roe_bridge_long = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "vn_bank"),
+				    clean_roe_bridge_long = Source{[Schema="clean",Item="roe_bridge_long"]}[Data]
+				in
+				    clean_roe_bridge_long
+
+	annotation PBI_ResultType = Table
+

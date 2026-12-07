@@ -1,0 +1,245 @@
+table bank_peer
+	lineageTag: e4cf30c5-9a9b-4750-af2d-9d48c97f1e24
+
+	measure 'Selected bank' = SELECTEDVALUE ( bank_selector[bank_name] )
+		lineageTag: 72409562-0b42-4007-95b1-8dc53614516a
+
+	measure 'Selected group' = VAR b = [Selected bank] RETURN CALCULATE ( SELECTEDVALUE ( bank_peer[peer_group] ), bank_peer[bank_name] = b, REMOVEFILTERS ( bank_peer[peer_group] ) )
+		lineageTag: 51aa7628-0bd0-4520-a1af-f39c0c8b02ee
+
+	measure 'Group label' = VAR g = [Selected group] VAR n = CALCULATE ( DISTINCTCOUNT ( bank_peer[symbol] ), bank_peer[peer_group] = g, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( g ), "Select a bank", MID ( g, 4, 50 ) & " (" & n & " banks)" )
+		lineageTag: e54abc13-ef7c-4248-a7ad-8ddedcf0b5bf
+
+	measure 'ROE vs group' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[roe_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", FORMAT ( v, "0.0" ) & "%  (median " & FORMAT ( med, "0.0" ) & "%)" )
+		lineageTag: c82478a6-28a9-4c1c-8dc9-2dcf2a905850
+
+	measure 'NIM vs group' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[nim_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[nim_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", FORMAT ( v, "0.00" ) & "%  (median " & FORMAT ( med, "0.00" ) & "%)" )
+		lineageTag: 108fb7ca-d5cb-41c4-a4e8-a005f6de5e43
+
+	measure 'CIR vs group' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[cir_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[cir_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", FORMAT ( v, "0.0" ) & "%  (median " & FORMAT ( med, "0.0" ) & "%)" )
+		lineageTag: a28ae369-aa57-4126-8c33-1a542ad2c27b
+
+	measure 'Credit cost vs group' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[credit_cost_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[credit_cost_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", FORMAT ( v, "0.00" ) & "%  (median " & FORMAT ( med, "0.00" ) & "%)" )
+		lineageTag: 9a496213-b886-448b-8ff5-ac50886814b9
+
+	measure 'Point colour' = VAR g = SELECTEDVALUE ( bank_peer[peer_group] ) RETURN IF ( SELECTEDVALUE ( bank_peer[bank_name] ) = [Selected bank], "#C62828", SWITCH ( g, "1. State-owned", "#1F3A5F", "2. Large private", "#2A9D8F", "3. Mid private", "#E9A23B", "#8E6CB0" ) )
+		lineageTag: 828960e8-57a3-4dda-bb3f-cab8edec2c4d
+
+	measure 'In selected group' = IF ( SELECTEDVALUE ( bank_peer[peer_group] ) = [Selected group], 1, 0 )
+		formatString: 0
+		lineageTag: a2150c03-b7be-4d96-908d-8cf5c6328f5c
+
+	measure 'Peer title' = VAR b = [Selected bank] RETURN IF ( ISBLANK ( b ), "Select a bank", b & " vs " & [Group label] & ", FY2025" )
+		lineageTag: 904e6fa1-becf-4c94-bd4e-5d3b78a96421
+
+	measure 'Stand weakest colour' = IF ( LEFT ( [Stand weakest], 2 ) = "No", "#2E7D32", "#C62828" )
+		lineageTag: 3c1980ea-434e-43c2-8d9d-be465c07e330
+
+	measure 'Stand strongest colour' = IF ( LEFT ( [Stand strongest], 2 ) = "No", "#605E5C", "#2E7D32" )
+		lineageTag: 37b204e4-ee0c-4186-9d4f-2f91d42e2282
+
+	measure 'Stand rank' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b ) VAR n = CALCULATE ( DISTINCTCOUNT ( bank_peer[symbol] ), bank_peer[peer_group] = g, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR r = CALCULATE ( COUNTROWS ( bank_peer ), bank_peer[peer_group] = g, bank_peer[roe_pct] > v, REMOVEFILTERS ( bank_peer[bank_name] ) ) + 1 RETURN IF ( ISBLANK ( b ), "Select a bank", b & " ranks #" & r & " of " & n & " " & MID ( g, 4, 50 ) & " banks on ROE" )
+		lineageTag: d1434175-1f17-4908-a0dc-cb5f66224669
+
+	measure 'Stand strongest' = VAR b = [Selected bank] VAR g = [Selected group] VAR v0 = CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b ) VAR m0 = CALCULATE ( MEDIAN ( bank_peer[roe_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v1 = CALCULATE ( MAX ( bank_peer[nim_pct] ), bank_peer[bank_name] = b ) VAR m1 = CALCULATE ( MEDIAN ( bank_peer[nim_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v2 = CALCULATE ( MAX ( bank_peer[cir_pct] ), bank_peer[bank_name] = b ) VAR m2 = CALCULATE ( MEDIAN ( bank_peer[cir_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v3 = CALCULATE ( MAX ( bank_peer[credit_cost_pct] ), bank_peer[bank_name] = b ) VAR m3 = CALCULATE ( MEDIAN ( bank_peer[credit_cost_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v4 = CALCULATE ( MAX ( bank_peer[fee_share_pct] ), bank_peer[bank_name] = b ) VAR m4 = CALCULATE ( MEDIAN ( bank_peer[fee_share_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR t = { ( "ROE", v0, m0, 1 * DIVIDE ( v0 - m0, ABS ( m0 ) ) ), ( "NIM", v1, m1, 1 * DIVIDE ( v1 - m1, ABS ( m1 ) ) ), ( "CIR (lower is better)", v2, m2, -1 * DIVIDE ( v2 - m2, ABS ( m2 ) ) ), ( "credit cost (lower is better)", v3, m3, -1 * DIVIDE ( v3 - m3, ABS ( m3 ) ) ), ( "fee share", v4, m4, 1 * DIVIDE ( v4 - m4, ABS ( m4 ) ) ) } VAR x = TOPN ( 1, t, [Value4], DESC ) VAR sc = MAXX ( x, [Value4] ) RETURN IF ( ISBLANK ( b ), "Select a bank", IF ( sc <= 0.005, "No metric above the peer median", "Strongest: " & MAXX ( x, [Value1] ) & " " & FORMAT ( MAXX ( x, [Value2] ), "0.00" ) & "% vs peer median " & FORMAT ( MAXX ( x, [Value3] ), "0.00" ) & "%" ) )
+		lineageTag: 5052f9d6-4c42-4c9e-ba37-98ac85bd7578
+
+	measure 'Stand weakest' = VAR b = [Selected bank] VAR g = [Selected group] VAR v0 = CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b ) VAR m0 = CALCULATE ( MEDIAN ( bank_peer[roe_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v1 = CALCULATE ( MAX ( bank_peer[nim_pct] ), bank_peer[bank_name] = b ) VAR m1 = CALCULATE ( MEDIAN ( bank_peer[nim_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v2 = CALCULATE ( MAX ( bank_peer[cir_pct] ), bank_peer[bank_name] = b ) VAR m2 = CALCULATE ( MEDIAN ( bank_peer[cir_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v3 = CALCULATE ( MAX ( bank_peer[credit_cost_pct] ), bank_peer[bank_name] = b ) VAR m3 = CALCULATE ( MEDIAN ( bank_peer[credit_cost_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR v4 = CALCULATE ( MAX ( bank_peer[fee_share_pct] ), bank_peer[bank_name] = b ) VAR m4 = CALCULATE ( MEDIAN ( bank_peer[fee_share_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR t = { ( "ROE", v0, m0, 1 * DIVIDE ( v0 - m0, ABS ( m0 ) ) ), ( "NIM", v1, m1, 1 * DIVIDE ( v1 - m1, ABS ( m1 ) ) ), ( "CIR (lower is better)", v2, m2, -1 * DIVIDE ( v2 - m2, ABS ( m2 ) ) ), ( "credit cost (lower is better)", v3, m3, -1 * DIVIDE ( v3 - m3, ABS ( m3 ) ) ), ( "fee share", v4, m4, 1 * DIVIDE ( v4 - m4, ABS ( m4 ) ) ) } VAR x = TOPN ( 1, t, [Value4], ASC ) VAR sc = MAXX ( x, [Value4] ) RETURN IF ( ISBLANK ( b ), "Select a bank", IF ( sc >= -0.005, "No metric below the peer median", "Weakest: " & MAXX ( x, [Value1] ) & " " & FORMAT ( MAXX ( x, [Value2] ), "0.00" ) & "% vs peer median " & FORMAT ( MAXX ( x, [Value3] ), "0.00" ) & "%" ) )
+		lineageTag: 18dec1ef-427d-477c-a570-f1703b6f653c
+
+	measure 'Stand quadrant' = VAR b = [Selected bank] VAR nim = CALCULATE ( MAX ( bank_peer[nim_pct] ), bank_peer[bank_name] = b ) VAR roe = CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b ) VAR mn = CALCULATE ( MEDIAN ( bank_peer[nim_pct] ), REMOVEFILTERS ( bank_peer[bank_name] ), REMOVEFILTERS ( bank_peer[peer_group] ) ) VAR mr = CALCULATE ( MEDIAN ( bank_peer[roe_pct] ), REMOVEFILTERS ( bank_peer[bank_name] ), REMOVEFILTERS ( bank_peer[peer_group] ) ) RETURN IF ( ISBLANK ( b ), "Select a bank", SWITCH ( TRUE (), roe >= mr && nim < mn, "High ROE on a thin margin: profit driven by cost and risk control, not loan pricing", roe >= mr && nim >= mn, "High ROE on a wide margin: strong on both pricing and profitability", roe < mr && nim >= mn, "Wide margin but low ROE: the margin is lost to costs or provisions", "Thin margin and low ROE: weak on both pricing and profitability" ) )
+		lineageTag: 75ab6c28-6a0a-4d77-ab2f-4c4244b1732e
+
+	measure 'ROE selected' = VAR b = [Selected bank] RETURN CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b )
+		formatString: 0.0\%
+		lineageTag: aba510b9-44ce-4d46-9f4a-f2df127d8cc9
+
+	measure 'ROE median text' = VAR b = [Selected bank] VAR g = [Selected group] VAR peers = CALCULATETABLE ( VALUES ( bank_peer[symbol] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR n = COUNTROWS ( peers ) VAR med = CALCULATE ( MEDIAN ( bank_peer[roe_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", IF ( n <= 2, "Peers: " & CONCATENATEX ( peers, bank_peer[symbol] & " " & FORMAT ( CALCULATE ( MAX ( bank_peer[roe_pct] ), REMOVEFILTERS ( bank_peer[bank_name] ) ), "0.0" ) & "%", " · ", bank_peer[symbol], ASC ), "Peer median " & FORMAT ( med, "0.0" ) & "% (" & n & " peers)" ) )
+		lineageTag: bca68dce-877f-4c78-b1f0-335a7fb0c8bd
+
+	measure 'NIM selected' = VAR b = [Selected bank] RETURN CALCULATE ( MAX ( bank_peer[nim_pct] ), bank_peer[bank_name] = b )
+		formatString: 0.00\%
+		lineageTag: 5373a47e-c589-4abb-9121-f22e2e92271a
+
+	measure 'NIM median text' = VAR b = [Selected bank] VAR g = [Selected group] VAR peers = CALCULATETABLE ( VALUES ( bank_peer[symbol] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR n = COUNTROWS ( peers ) VAR med = CALCULATE ( MEDIAN ( bank_peer[nim_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", IF ( n <= 2, "Peers: " & CONCATENATEX ( peers, bank_peer[symbol] & " " & FORMAT ( CALCULATE ( MAX ( bank_peer[nim_pct] ), REMOVEFILTERS ( bank_peer[bank_name] ) ), "0.00" ) & "%", " · ", bank_peer[symbol], ASC ), "Peer median " & FORMAT ( med, "0.00" ) & "% (" & n & " peers)" ) )
+		lineageTag: 8e854c3a-b4e6-456e-b3f8-9eed172b6484
+
+	measure 'CIR selected' = VAR b = [Selected bank] RETURN CALCULATE ( MAX ( bank_peer[cir_pct] ), bank_peer[bank_name] = b )
+		formatString: 0.0\%
+		lineageTag: b81f4106-444b-491e-9ba8-9f9e6a2c1292
+
+	measure 'CIR median text' = VAR b = [Selected bank] VAR g = [Selected group] VAR peers = CALCULATETABLE ( VALUES ( bank_peer[symbol] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR n = COUNTROWS ( peers ) VAR med = CALCULATE ( MEDIAN ( bank_peer[cir_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", IF ( n <= 2, "Peers: " & CONCATENATEX ( peers, bank_peer[symbol] & " " & FORMAT ( CALCULATE ( MAX ( bank_peer[cir_pct] ), REMOVEFILTERS ( bank_peer[bank_name] ) ), "0.0" ) & "%", " · ", bank_peer[symbol], ASC ), "Peer median " & FORMAT ( med, "0.0" ) & "% (" & n & " peers)" ) )
+		lineageTag: 9e695579-cfe1-4d67-993c-418830b2b92b
+
+	measure 'Credit cost selected' = VAR b = [Selected bank] RETURN CALCULATE ( MAX ( bank_peer[credit_cost_pct] ), bank_peer[bank_name] = b )
+		formatString: 0.00\%
+		lineageTag: fde9c2cb-8307-4442-9e80-6ac563aff9c4
+
+	measure 'Credit cost median text' = VAR b = [Selected bank] VAR g = [Selected group] VAR peers = CALCULATETABLE ( VALUES ( bank_peer[symbol] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) VAR n = COUNTROWS ( peers ) VAR med = CALCULATE ( MEDIAN ( bank_peer[credit_cost_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( b ), "-", IF ( n <= 2, "Peers: " & CONCATENATEX ( peers, bank_peer[symbol] & " " & FORMAT ( CALCULATE ( MAX ( bank_peer[credit_cost_pct] ), REMOVEFILTERS ( bank_peer[bank_name] ) ), "0.00" ) & "%", " · ", bank_peer[symbol], ASC ), "Peer median " & FORMAT ( med, "0.00" ) & "% (" & n & " peers)" ) )
+		lineageTag: 464c6e1f-29e5-40ef-a92f-cc2a627b210b
+
+	measure 'Group name' = VAR g = [Selected group] RETURN IF ( ISBLANK ( g ), "-", MID ( g, 4, 50 ) )
+		lineageTag: 4e390341-cf6d-4b5e-94d1-67046cb49eee
+
+	measure 'Group size text' = VAR g = [Selected group] VAR n = CALCULATE ( DISTINCTCOUNT ( bank_peer[symbol] ), bank_peer[peer_group] = g, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( g ), "-", n & " banks in this group" )
+		lineageTag: 4171cd10-9a9b-4a12-a5da-e9dc7229347c
+
+	measure 'ROE colour' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[roe_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[roe_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( v ) || ABS ( v - med ) < 0.005, "#605E5C", IF ( v > med, "#2E7D32", "#C62828" ) )
+		lineageTag: cdffb6c3-63c2-42d5-849c-205438fccd65
+
+	measure 'NIM colour' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[nim_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[nim_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( v ) || ABS ( v - med ) < 0.005, "#605E5C", IF ( v > med, "#2E7D32", "#C62828" ) )
+		lineageTag: 434fb14a-f6b5-4ecb-8e7f-00d7fd4a31db
+
+	measure 'CIR colour' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[cir_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[cir_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( v ) || ABS ( v - med ) < 0.005, "#605E5C", IF ( v > med, "#C62828", "#2E7D32" ) )
+		lineageTag: 6603b401-d1d5-4406-abe6-414174fd0a8d
+
+	measure 'Credit cost colour' = VAR b = [Selected bank] VAR g = [Selected group] VAR v = CALCULATE ( MAX ( bank_peer[credit_cost_pct] ), bank_peer[bank_name] = b ) VAR med = CALCULATE ( MEDIAN ( bank_peer[credit_cost_pct] ), bank_peer[peer_group] = g, bank_peer[bank_name] <> b, REMOVEFILTERS ( bank_peer[bank_name] ) ) RETURN IF ( ISBLANK ( v ) || ABS ( v - med ) < 0.005, "#605E5C", IF ( v > med, "#C62828", "#2E7D32" ) )
+		lineageTag: 90c5cc64-c9f1-4893-a7da-36602e8a6253
+
+	measure 'Row colour' = IF ( SELECTEDVALUE ( bank_peer[bank_name] ) = [Selected bank], "#C62828", "#252423" )
+		lineageTag: 89b55189-4cc6-4ada-ab3d-6188d1f6d172
+
+	column symbol
+		dataType: string
+		lineageTag: 70bb9c81-9ffe-416d-b9df-87a6314aecd6
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name
+		dataType: string
+		lineageTag: 2e64c9b6-4858-4496-864a-55beb78aae04
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column peer_group
+		dataType: string
+		lineageTag: 925087ca-7678-4296-9f21-dc14db646d2a
+		summarizeBy: none
+		sourceColumn: peer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 19a5c6fb-d8f2-4b7a-ad0d-d68d213d2fbd
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column roe_pct
+		dataType: double
+		lineageTag: af823a2f-3b26-4b8b-a1a4-62754e407463
+		summarizeBy: sum
+		sourceColumn: roe_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nim_pct
+		dataType: double
+		lineageTag: e9fc654a-8cf2-48b1-abe4-3195f9d4f918
+		summarizeBy: sum
+		sourceColumn: nim_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cir_pct
+		dataType: double
+		lineageTag: e2116a01-b1d3-4699-bf82-9e4c5970d867
+		summarizeBy: sum
+		sourceColumn: cir_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_cost_pct
+		dataType: double
+		lineageTag: c2928d5b-715d-4f93-afa8-b6e4d0eb0791
+		summarizeBy: sum
+		sourceColumn: credit_cost_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fee_share_pct
+		dataType: double
+		lineageTag: 28487ced-a582-4cba-99df-bf502e55a216
+		summarizeBy: sum
+		sourceColumn: fee_share_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column loan_growth_pct
+		dataType: double
+		lineageTag: 941586ce-ba28-467c-847b-c4877f34fb1f
+		summarizeBy: sum
+		sourceColumn: loan_growth_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roe_pctile
+		dataType: double
+		lineageTag: fb41b009-dace-4135-926b-f58001224052
+		summarizeBy: sum
+		sourceColumn: roe_pctile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column nim_pctile
+		dataType: double
+		lineageTag: 31ee0915-e7c2-480a-b2c4-0678495dc41f
+		summarizeBy: sum
+		sourceColumn: nim_pctile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column cir_pctile
+		dataType: double
+		lineageTag: c848ed94-705f-4475-a148-268c05f24cec
+		summarizeBy: sum
+		sourceColumn: cir_pctile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column credit_cost_pctile
+		dataType: double
+		lineageTag: b8156184-fc1f-4640-9317-c358c13393e0
+		summarizeBy: sum
+		sourceColumn: credit_cost_pctile
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition bank_peer = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "vn_bank"),
+				    clean_bank_peer = Source{[Schema="clean",Item="bank_peer"]}[Data]
+				in
+				    clean_bank_peer
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,25 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["dim_bank","bank_kpi","roe_bridge_long","roe_strategy","bank_peer","peer_median"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dim_bank
+ref table bank_kpi
+ref table roe_bridge_long
+ref table roe_strategy
+ref table bank_peer
+ref table peer_median
+ref table bank_selector
+
+ref cultureInfo en-US
+

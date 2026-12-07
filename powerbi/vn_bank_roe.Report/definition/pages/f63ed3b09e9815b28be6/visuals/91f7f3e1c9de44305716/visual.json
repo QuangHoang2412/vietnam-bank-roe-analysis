@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "91f7f3e1c9de44305716",
+  "position": {
+    "x": 30,
+    "y": 958,
+    "z": 9000,
+    "height": 90,
+    "width": 1860,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "How banks are grouped: Core operations = biggest lift from net interest, fees or lower costs · Non-core income = biggest lift from other income (often one-off) · Lower provisioning = biggest lift from setting aside less for bad loans · Mixed = two drivers within 0.5 pp · ROE fell = ROE down by more than 1 percentage point (pp).",
+                    "textStyle": {
+                      "fontSize": "16pt",
+                      "color": "#3b3a39"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "S",
+                    "textStyle": {
+                      "fontSize": "10pt",
+                      "color": "#605e5c"
+                    }
+                  },
+                  {
+                    "value": "ource: VietstockFinance consolidated financial statements FY2021–FY2025; ratios self-computed on average balances. Descriptive analysis, not investment advice.",
+                    "textStyle": {
+                      "fontSize": "14pt",
+                      "color": "#605e5c"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

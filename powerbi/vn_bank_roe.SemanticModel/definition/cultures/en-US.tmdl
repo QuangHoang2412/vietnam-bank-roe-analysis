@@ -1,0 +1,220 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "bank_kpi.year": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bank_kpi",
+			          "ConceptualProperty": "year"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Year": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bank_kpi.median_nim": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bank_kpi",
+			          "ConceptualProperty": "Median NIM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median NIM": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Median NIM 2025": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bank_kpi.median_roe": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bank_kpi",
+			          "ConceptualProperty": "Median ROE"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Median ROE (right axis)": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        },
+			        {
+			          "Median ROE 2025": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bank_kpi.banks_analysed": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bank_kpi",
+			          "ConceptualProperty": "Banks analysed"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Listed banks analysed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "bank_kpi.banks_with_lower_nim": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "bank_kpi",
+			          "ConceptualProperty": "Banks with lower NIM"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Banks with lower NIM vs 2024": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "roe_strategy.roe_strategy": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "roe_strategy",
+			          "ConceptualProperty": "roe_strategy"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "How ROE changed": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "roe_strategy.number_of_banks": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "roe_strategy",
+			          "ConceptualProperty": "Number of banks"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Number of banks": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "roe_strategy.symbol": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "roe_strategy",
+			          "ConceptualProperty": "symbol"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Bank": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "roe_strategy.roe_": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "roe_strategy",
+			          "ConceptualProperty": "ROE (%)"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "ROE 2025": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

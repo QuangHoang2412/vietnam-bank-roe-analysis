@@ -1,0 +1,107 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 61.666666666666686,
+            "y": 426.40817642784782
+          },
+          "nodeIndex": "bank_kpi",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 65.305084392642755,
+            "y": -13.924753724367292
+          },
+          "nodeIndex": "bank_peer",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 351.99550188561193,
+            "y": 271.21483652700948
+          },
+          "nodeIndex": "dim_bank",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 639.00850711968621,
+            "y": -50
+          },
+          "nodeIndex": "roe_strategy",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 639.002327905875,
+            "y": 522.20470093595247
+          },
+          "nodeIndex": "roe_bridge_long",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 914.00850711968621,
+            "y": 214.10235046797618
+          },
+          "nodeIndex": "peer_median",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1136.3418404530196,
+            "y": 310.10235046797624
+          },
+          "nodeIndex": "bank_selector",
+          "nodeLineageTag": "7ea48804-ec0a-45f3-b80e-db8e6ee14b39",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 60,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

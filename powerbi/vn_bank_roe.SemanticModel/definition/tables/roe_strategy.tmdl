@@ -1,0 +1,167 @@
+table roe_strategy
+	lineageTag: 1f7c4baa-7786-4efe-8855-65e1250c5ea0
+
+	measure 'Number of banks' = DISTINCTCOUNT ( roe_strategy[symbol] )
+		formatString: 0
+		lineageTag: b310dc5f-5154-4d99-82bf-5b9b0bd965ee
+
+	measure 'ROE (%)' = SUM ( roe_strategy[roe_to] )
+		formatString: 0.0\%
+		lineageTag: 5e9f0f31-5b1c-495e-bed8-b22c7a2988f1
+
+	measure 'ROE start (%)' = SUM ( roe_strategy[roe_from] )
+		formatString: 0.0\%
+		lineageTag: a147b3e3-6c66-4e6b-8d8f-0ffe23871f83
+
+	measure 'ROE change (pp)' = SUM ( roe_strategy[roe_change_pp] )
+		formatString: +0.0\ \p\p;-0.0\ \p\p;0.0\ \p\p
+		lineageTag: 3cccd1bc-878a-4d25-825b-4cf40a626f12
+
+	measure Strategy = SELECTEDVALUE ( roe_strategy[roe_strategy], "Select one bank" )
+		lineageTag: 156f2742-ad4c-4f4e-8dfc-ac24116f60c5
+
+	measure 'Bridge title' = VAR b = SELECTEDVALUE ( roe_strategy[bank_name] ) RETURN IF ( ISBLANK ( b ), "Select one bank", b & ": ROE " & FORMAT ( SUM ( roe_strategy[roe_from] ), "0.0" ) & "% in 2024 → " & FORMAT ( SUM ( roe_strategy[roe_to] ), "0.0" ) & "% in 2025" )
+		lineageTag: de1a2d3f-e062-4505-b241-fbc0e4411faa
+
+	measure 'Takeaway headline' = VAR b = SELECTEDVALUE ( roe_strategy[bank_name] ) VAR f = SUM ( roe_strategy[roe_from] ) VAR t = SUM ( roe_strategy[roe_to] ) VAR c = t - f RETURN IF ( ISBLANK ( b ), "Select one bank", b & ": ROE " & IF ( c >= 0.5, "up ", IF ( c <= -0.5, "down ", "flat, " ) ) & FORMAT ( ABS ( c ), "0.0" ) & " pp (" & FORMAT ( f, "0.0" ) & "% → " & FORMAT ( t, "0.0" ) & "%)" )
+		lineageTag: 57443f04-0b86-4668-9702-c1ce06792cc7
+
+	measure 'Strategy colour' = SWITCH ( SELECTEDVALUE ( roe_strategy[roe_strategy] ), "Core operations", "#2E7D32", "Lower provisioning", "#E8890C", "Non-core income", "#F2B84B", "Mixed", "#9E9E9E", "Leverage or tax", "#8E6CB0", "ROE fell", "#C62828", "#605E5C" )
+		lineageTag: c5890e5d-a177-4bcb-809f-1368c3ab46db
+
+	column symbol
+		dataType: string
+		lineageTag: c5bbee0d-ff06-450b-909c-1b3890f471d2
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name
+		dataType: string
+		lineageTag: 5804e35e-b6e9-4210-9b8b-f147374a58ac
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership
+		dataType: string
+		lineageTag: 2d90d746-caec-44c2-b177-f3af8b34d8e1
+		summarizeBy: none
+		sourceColumn: ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column include_in_peer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3e5e1238-bf92-4b02-bb78-3a3d7f5ea8bb
+		summarizeBy: none
+		sourceColumn: include_in_peer
+
+		annotation SummarizationSetBy = Automatic
+
+	column year_from
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d0adc4c-a536-4aac-b714-d3f3b8264e1a
+		summarizeBy: none
+		sourceColumn: year_from
+
+		annotation SummarizationSetBy = User
+
+	column year_to
+		dataType: int64
+		formatString: 0
+		lineageTag: 0d4902f3-3aa9-441f-874d-7ab2e9644550
+		summarizeBy: none
+		sourceColumn: year_to
+
+		annotation SummarizationSetBy = User
+
+	column roe_from
+		dataType: double
+		lineageTag: e7428de4-559d-4e10-8fc8-406c7c5581b8
+		summarizeBy: sum
+		sourceColumn: roe_from
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roe_to
+		dataType: double
+		lineageTag: 01965e86-ea33-487b-86e4-e3d4c49fc8a5
+		summarizeBy: sum
+		sourceColumn: roe_to
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roe_change_pp
+		dataType: double
+		lineageTag: 19b2c32e-cb93-4492-839a-a404601d5ed8
+		summarizeBy: sum
+		sourceColumn: roe_change_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column top_positive_driver
+		dataType: string
+		lineageTag: 37601a28-6522-4706-b860-4545d0f878b9
+		summarizeBy: none
+		sourceColumn: top_positive_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column top_contribution_pp
+		dataType: double
+		lineageTag: aedd0450-be36-4b24-9109-30876b188535
+		summarizeBy: sum
+		sourceColumn: top_contribution_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column second_driver
+		dataType: string
+		lineageTag: 3faee801-9474-4e4b-9eb5-a9a63eaf2c02
+		summarizeBy: none
+		sourceColumn: second_driver
+
+		annotation SummarizationSetBy = Automatic
+
+	column second_contribution_pp
+		dataType: double
+		lineageTag: 31d86cee-fb1b-4e9f-a397-d278e4b0ca9c
+		summarizeBy: sum
+		sourceColumn: second_contribution_pp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column roe_strategy
+		dataType: string
+		lineageTag: 2159d299-e071-4ab6-a933-5e65f94b57a4
+		summarizeBy: none
+		sourceColumn: roe_strategy
+
+		annotation SummarizationSetBy = Automatic
+
+	partition roe_strategy = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "vn_bank"),
+				    clean_roe_strategy = Source{[Schema="clean",Item="roe_strategy"]}[Data]
+				in
+				    clean_roe_strategy
+
+	annotation PBI_ResultType = Table
+

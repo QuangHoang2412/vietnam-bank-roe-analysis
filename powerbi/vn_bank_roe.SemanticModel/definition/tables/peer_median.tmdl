@@ -1,0 +1,80 @@
+table peer_median
+	lineageTag: 971c165e-a8d4-4c87-85f2-d702405074de
+
+	column peer_group
+		dataType: string
+		lineageTag: 57728e02-ea34-4220-bac8-e046947cb19a
+		summarizeBy: none
+		sourceColumn: peer_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		dataType: int64
+		formatString: 0
+		lineageTag: 8bffba44-206c-48fa-b757-3f5e7cae8568
+		summarizeBy: none
+		sourceColumn: year
+
+		annotation SummarizationSetBy = User
+
+	column n_banks
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a2f1c02-bf5c-411e-b233-b78a7e802a3f
+		summarizeBy: sum
+		sourceColumn: n_banks
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_roe_pct
+		dataType: double
+		lineageTag: 2fb583ee-b6a7-48ee-b03c-bb18099005d3
+		summarizeBy: sum
+		sourceColumn: median_roe_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_nim_pct
+		dataType: double
+		lineageTag: dec8e35b-a335-4ec9-85d2-6ad2302ee639
+		summarizeBy: sum
+		sourceColumn: median_nim_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_cir_pct
+		dataType: double
+		lineageTag: cfc63a36-b7ca-438d-aebe-ce454bd7d8c0
+		summarizeBy: sum
+		sourceColumn: median_cir_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_credit_cost_pct
+		dataType: double
+		lineageTag: a31e1e31-32cd-4d6d-af16-426f56897f00
+		summarizeBy: sum
+		sourceColumn: median_credit_cost_pct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition peer_median = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "vn_bank"),
+				    clean_peer_median = Source{[Schema="clean",Item="peer_median"]}[Data]
+				in
+				    clean_peer_median
+
+	annotation PBI_ResultType = Table
+

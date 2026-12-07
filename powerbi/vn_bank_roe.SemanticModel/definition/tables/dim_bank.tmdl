@@ -1,0 +1,55 @@
+table dim_bank
+	lineageTag: 6ee9a3dc-0413-4298-87fd-cddfeb1fd795
+
+	column symbol
+		dataType: string
+		lineageTag: 8f1977ab-1fe7-42d4-ad7a-df8684ef1914
+		summarizeBy: none
+		sourceColumn: symbol
+
+		annotation SummarizationSetBy = Automatic
+
+	column bank_name
+		dataType: string
+		lineageTag: e02b45bb-1493-4c92-8d9f-c1195aa37eb0
+		summarizeBy: none
+		sourceColumn: bank_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column ownership
+		dataType: string
+		lineageTag: 1706b337-766d-4f85-bde5-ecc76af85f5f
+		summarizeBy: none
+		sourceColumn: ownership
+
+		annotation SummarizationSetBy = Automatic
+
+	column include_in_peer
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d8c759e8-69e6-4e61-ae37-27d6dfdaeaf3
+		summarizeBy: none
+		sourceColumn: include_in_peer
+
+		annotation SummarizationSetBy = Automatic
+
+	column note
+		dataType: string
+		lineageTag: 3207e83e-f4ff-4669-b25f-d9a2d60d8707
+		summarizeBy: none
+		sourceColumn: note
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_bank = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database("localhost", "vn_bank"),
+				    clean_dim_bank = Source{[Schema="clean",Item="dim_bank"]}[Data]
+				in
+				    clean_dim_bank
+
+	annotation PBI_ResultType = Table
+

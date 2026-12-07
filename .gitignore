@@ -1,0 +1,18 @@
+# Raw and processed data are not redistributed (source: VietstockFinance)
+data/
+
+# Local backups made while editing the Power BI project
+powerbi/_backup_*/
+
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+*.pbix
+
+# Python / OS
+__pycache__/
+.DS_Store
+Thumbs.db
+
+# duplicate of images/dashboard.pdf
+images/vn_bank_roe.pdf

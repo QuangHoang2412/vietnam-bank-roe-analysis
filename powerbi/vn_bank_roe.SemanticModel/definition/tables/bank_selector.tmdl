@@ -1,0 +1,17 @@
+table bank_selector
+	lineageTag: 7ea48804-ec0a-45f3-b80e-db8e6ee14b39
+
+	column bank_name
+		dataType: string
+		lineageTag: 2587d968-2f56-4a7c-8596-0cd906e9f61a
+		summarizeBy: none
+		sourceColumn: [bank_name]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bank_selector = calculated
+		mode: import
+		source = DISTINCT ( SELECTCOLUMNS ( FILTER ( dim_bank, dim_bank[include_in_peer] = TRUE () ), "bank_name", dim_bank[bank_name] ) )
+
+	annotation PBI_Id = 75c24f51e7434ba3816837d50eb566d3
+
