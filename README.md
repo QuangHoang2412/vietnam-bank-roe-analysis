@@ -143,5 +143,5 @@ vietnam-bank-roe-analysis/
 
 ## Author
 
-**Quang Hoang Cong Minh** – Junior Business & Data Analyst · MSc Information Management, KU Leuven
+**Hoang Cong Minh Quang** – Junior Business & Data Analyst · MSc Information Management, KU Leuven
 Portfolio: https://quanghoang2412.notion.site/42d16e247c9d818ca8bfeee273e96a4e · GitHub: [QuangHoang2412](https://github.com/QuangHoang2412)
